@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leather Bag | Pemesanan</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<header class="navbar">
+    <div class="logo">FASHION<span>.</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="selection.html">Selection</a>
+        <a href="#" class="active">Pemesanan</a>
+    </nav>
+</header>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="order">
+    <div class="order-container">
+
+        <img src="assets/img/fashion3.jpg" alt="Leather Bag">
+
+        <div class="order-info">
+            <h1 id="productName">Leather Bag</h1>
+            <p class="price">IDR 1.950.000</p>
+
+            <p class="desc">
+            Tas kulit premium dengan desain elegan dan material berkualitas tinggi, cocok untuk kebutuhan formal maupun kasual.
+            </p>
+
+            <button class="order-btn" onclick="openOrder()">
+                Pesan Sekarang
+            </button>
+        </div>
+
+    </div>
+</main>
+
+<!-- ========== POPUP FORM PEMESANAN ========== -->
+<div class="order-modal" id="orderModal">
+    <div class="order-modal-content">
+
+        <span class="close" onclick="closeOrder()">×</span>
+        <h2>Form Pemesanan</h2>
+
+        <form onsubmit="submitOrder(event)">
+
+            <label>Ukuran</label>
+            <select id="size" required>
+                <option value="">Pilih ukuran</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+            </select>
+
+            <label>Warna</label>
+            <select id="color" required>
+                <option value="">Pilih warna</option>
+                <option>Hitam</option>
+                <option>Coklat</option>
+                <option>Navy</option>
+                <option>Pink</option>
+            </select>
+
+            <label>Jumlah</label>
+            <input
+                type="number"
+                id="qty"
+                min="1"
+                value="1"
+                onchange="updateTotal()"
+                required
+            >
+
+            <label>Alamat Pengiriman</label>
+            <textarea
+                id="address"
+                rows="3"
+                placeholder="Masukkan alamat lengkap"
+                required
+            ></textarea>
+
+            <p class="total">
+                Total: <span id="totalPrice">IDR 1.250.000</span>
+            </p>
+
+            <button type="submit" class="order-btn">
+                Lanjut ke Pembayaran
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- ========== POPUP PEMBAYARAN ========== -->
+<div class="order-modal" id="paymentModal">
+    <div class="order-modal-content">
+
+        <h2>Pilih Metode Pembayaran</h2>
+
+        <div class="payment-option">
+            <label>
+                <input type="radio" name="payment" value="Transfer Bank">
+                <span>Transfer Bank</span>
+            </label>
+        </div>
+
+        <div class="payment-option">
+            <label>
+                <input type="radio" name="payment" value="E-Wallet">
+                <span>E-Wallet (OVO / DANA / GoPay)</span>
+            </label>
+        </div>
+
+        <div class="payment-option">
+            <label>
+                <input type="radio" name="payment" value="COD">
+                <span>Bayar di Tempat (COD)</span>
+            </label>
+        </div>
+
+        <button class="order-btn" onclick="confirmPayment()">
+            Konfirmasi Pembayaran
+        </button>
+
+    </div>
+</div>
+
+<!-- ========== POPUP TRANSFER BANK ========== -->
+<div class="order-modal" id="bankModal">
+    <div class="order-modal-content">
+
+        <h2>Detail Transfer Bank</h2>
+
+        <label>Pilih Bank</label>
+        <select id="bankName">
+            <option value="BCA">BCA</option>
+            <option value="BRI">BRI</option>
+            <option value="BNI">BNI</option>
+            <option value="Mandiri">Mandiri</option>
+        </select>
+
+        <p><strong>Nomor Rekening:</strong><br>344289611925</p>
+        <p><strong>Atas Nama:</strong><br>Dhio Firmansyah</p>
+
+        <p class="total">
+            Total Transfer: <span id="bankTotal"></span>
+        </p>
+
+        <button class="order-btn" onclick="confirmBankPayment()">
+            Saya Sudah Transfer
+        </button>
+
+    </div>
+</div>
+
+<!-- ========== POPUP E-WALLET ========== -->
+<div class="order-modal" id="ewalletModal">
+    <div class="order-modal-content">
+
+        <h2>Detail Pembayaran E‑Wallet</h2>
+
+        <label>Pilih E‑Wallet</label>
+        <select id="ewalletName">
+            <option value="OVO">OVO</option>
+            <option value="DANA">DANA</option>
+            <option value="GoPay">GoPay</option>
+        </select>
+
+        <p><strong>Nomor Tujuan:</strong><br>0882‑7996‑1952</p>
+
+        <p class="total">
+            Total Pembayaran: <span id="ewalletTotal"></span>
+        </p>
+
+        <button class="order-btn" onclick="confirmEwalletPayment()">
+            Saya Sudah Bayar
+        </button>
+
+    </div>
+</div>
+
+<!-- ========== POPUP RINGKASAN / RESI ========== -->
+<div class="order-modal" id="summaryModal">
+    <div class="order-modal-content">
+
+        <p class="order-status">✔ Pesanan Dibuat</p>
+
+        <p class="order-meta">
+            Resi: <span id="orderId"></span><br>
+            Tanggal: <span id="orderDate"></span>
+        </p>
+
+        <h2>Ringkasan Pesanan</h2>
+
+        <div class="summary">
+            <p><strong>Produk:</strong> <span id="sumProduct"></span></p>
+            <p><strong>Ukuran:</strong> <span id="sumSize"></span></p>
+            <p><strong>Warna:</strong> <span id="sumColor"></span></p>
+            <p><strong>Jumlah:</strong> <span id="sumQty"></span></p>
+            <p><strong>Total:</strong> <span id="sumTotal"></span></p>
+            <p><strong>Pembayaran:</strong> <span id="sumPayment"></span></p>
+            <p><strong>Alamat:</strong></p>
+            <p id="sumAddress"></p>
+        </div>
+
+        <button class="order-btn" onclick="closeSummary()">
+            Tutup
+        </button>
+
+    </div>
+</div>
+
+<footer>
+    © 2025 Fashion Brand
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

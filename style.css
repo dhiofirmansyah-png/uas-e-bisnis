@@ -1,0 +1,635 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* GLOBAL */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+
+    transition: background 0.4s ease, padding 0.4s ease;
+    z-index: 1000;
+}
+
+
+.navbar.scrolled {
+    background: #111;
+    padding: 16px 80px;
+}
+
+.navbar.scrolled .logo,
+.navbar.scrolled nav a {
+    color: white;
+}
+
+
+.logo {
+    color: #111;
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+
+nav a {
+    color: #111;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    position: relative;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+/* HERO */
+.hero-fashion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 90vh;
+    padding: 80px;
+    background: #ffffff;
+    padding-top: 140px;
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    line-height: 1.1;
+}
+
+.hero-left p {
+    margin: 25px 0;
+    color: #555;
+    max-width: 420px;
+}
+
+.hero-left button {
+    padding: 14px 36px;
+    background: #111;
+    color: white;
+    border: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-left button {
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.hero-left button:hover {
+    background: #000;
+    transform: translateY(-2px);
+}
+
+
+/* COLLECTION */
+.collection {
+    padding: 100px 80px;
+    background: #fff;
+}
+
+.collection h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 60px;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+}
+
+/*FASHION*/
+
+.fashion-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+
+.fashion-card:hover {
+    transform: translateY(-8px);
+}
+
+.fashion-card img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.fashion-card:hover img {
+    transform: scale(1.05);
+}
+
+.fashion-info {
+    margin-top: 18px;
+}
+
+.fashion-name {
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.fashion-price {
+    font-size: 14px;
+    color: #777;
+}
+
+/*NAV A*/
+
+nav a.active::after {
+    width: 100%;
+    left: 0;
+}
+
+nav a.active {
+    font-weight: 500;
+}
+
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.35s ease, left 0.35s ease;
+}
+
+nav a:hover {
+    transform: translateY(-1px);
+}
+
+
+nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* ===============================
+   EDITORIAL ASYMMETRIC LAYOUT
+=============================== */
+
+.editorial {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+    padding: 120px 80px;
+    background: #fafafa;
+}
+
+.editorial-main img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+}
+
+.editorial-text {
+    margin-top: 20px;
+}
+
+.editorial-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+.editorial-text p {
+    margin-top: 10px;
+    color: #555;
+    max-width: 400px;
+}
+
+.editorial-side {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.editorial-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.editorial-item p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.editorial img {
+    transition: transform 0.6s ease;
+}
+
+.editorial img:hover {
+    transform: scale(1.04);
+}
+
+/* =====================
+   SELECTION PAGE
+===================== */
+
+.shop {
+    padding: 140px 80px 100px;
+    background: #fff;
+}
+
+.shop-header {
+    margin-bottom: 70px;
+    max-width: 500px;
+}
+
+.shop-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.shop-header p {
+    color: #666;
+    font-size: 15px;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+}
+
+.product-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+
+
+
+/* =====================
+   PEMESANAN PAGE
+===================== */
+
+.order {
+    padding: 140px 80px;
+    background: #fff;
+}
+
+.order-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.order-container img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+}
+
+.order-info h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.desc {
+    max-width: 420px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.order-btn {
+    padding: 14px 36px;
+    background: #111;
+    color: white;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+/* =====================
+   POP UP PEMESANAN
+===================== */
+
+.order-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.order-modal-content {
+    background: #fff;
+    padding: 30px;
+    width: 400px;
+    position: relative;
+}
+
+.order-modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.order-modal-content input,
+.order-modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.order-modal-content label {
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.order-modal-content select,
+.order-modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+
+.total {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.order-status {
+    text-align: center;
+    font-size: 14px;
+    color: #2e7d32;
+    background: #e8f5e9;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.order-meta {
+    font-size: 13px;
+    text-align: center;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+#paymentModal label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+
+
+/* =====================
+   MOBILE OPTIMIZATION
+===================== */
+@media (max-width: 768px) {
+
+    .product-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    h1, h2 {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .order-modal-content {
+        width: 90%;
+        padding: 20px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .order-modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .payment-option {
+        padding: 14px;
+    }
+
+    .payment-option span {
+        font-size: 13px;
+    }
+
+    #paymentModal h2 {
+        font-size: 18px;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #bankModal .order-modal-content,
+    #ewalletModal .order-modal-content {
+        padding: 20px;
+    }
+
+    #bankModal p,
+    #ewalletModal p {
+        font-size: 13px;
+    }
+}
+
+.summary p {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.summary {
+    margin-bottom: 20px;
+}
+
+/* =====================
+   POPUP PEMBAYARAN
+===================== */
+#paymentModal .order-modal-content {
+    text-align: left;
+}
+
+.payment-option {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.payment-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.payment-option input[type="radio"] {
+    accent-color: #000;
+    transform: scale(1.1);
+}
+
+/* hover */
+.payment-option:hover {
+    background: #f9f9f9;
+}
+
+/* AKTIF SAAT DIPILIH */
+.payment-option:has(input:checked) {
+    border-color: #000;
+    background: #f5f5f5;
+}
+
+/* tombol */
+#paymentModal .order-btn {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* Tombol di popup ringkasan agar di tengah */
+#summaryModal .order-btn {
+    display: block;
+    margin: 20px auto 0 auto;
+}
+
+/* =====================
+   POPUP BANK & E-WALLET
+===================== */
+#bankModal .order-modal-content,
+#ewalletModal .order-modal-content {
+    text-align: left;
+}
+
+/* label */
+#bankModal label,
+#ewalletModal label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+/* select */
+#bankModal select,
+#ewalletModal select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+/* paragraf info (rekening, nomor, dll) */
+#bankModal p,
+#ewalletModal p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* total pembayaran */
+#bankModal .total,
+#ewalletModal .total {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+/* tombol */
+#bankModal .order-btn,
+#ewalletModal .order-btn {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111;
+    color: white;
+    font-size: 14px;
+}
+
